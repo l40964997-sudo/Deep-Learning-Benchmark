@@ -1,0 +1,72 @@
+{
+  "split_mode": "region",
+  "n_images": 1,
+  "n_train": 2000,
+  "n_val": 400,
+  "n_test": 400,
+  "targets": [
+    "nuclei_count",
+    "hematoxylin_density",
+    "dab_density",
+    "mean_nucleus_radius",
+    "nuclei_area_fraction",
+    "structure_contrast"
+  ],
+  "models": {
+    "small_cnn": {
+      "mean_pearson": 0.8143952000660124,
+      "per_target_pearson": {
+        "nuclei_count": 0.6871264105788031,
+        "hematoxylin_density": 0.9849078192984293,
+        "dab_density": 0.9978444801677463,
+        "mean_nucleus_radius": 0.5053354857331136,
+        "nuclei_area_fraction": 0.7927154702076634,
+        "structure_contrast": 0.9184415344103192
+      },
+      "n_params": 25974,
+      "seconds": 856.4517571926117,
+      "best_val_loss_standardised_mse": 0.29957196235656736
+    },
+    "wide_cnn": {
+      "mean_pearson": 0.7746838089862917,
+      "per_target_pearson": {
+        "nuclei_count": 0.7208991934833741,
+        "hematoxylin_density": 0.9839290079248976,
+        "dab_density": 0.9983096356215612,
+        "mean_nucleus_radius": 0.28069114947735097,
+        "nuclei_area_fraction": 0.7495954290888077,
+        "structure_contrast": 0.9146784383217589
+      },
+      "n_params": 102118,
+      "seconds": 194.07435250282288,
+      "best_val_loss_standardised_mse": 0.30211068868637087
+    },
+    "deep_cnn": {
+      "mean_pearson": 0.7693857392696518,
+      "per_target_pearson": {
+        "nuclei_count": 0.734736607237147,
+        "hematoxylin_density": 0.9878441770867555,
+        "dab_density": 0.9957366130414493,
+        "mean_nucleus_radius": 0.26462215356282237,
+        "nuclei_area_fraction": 0.6913020338697488,
+        "structure_contrast": 0.9420728508199874
+      },
+      "n_params": 106326,
+      "seconds": 174.8034007549286,
+      "best_val_loss_standardised_mse": 0.3267816209793091
+    }
+  },
+  "baseline": {
+    "mean_pearson": 0.0,
+    "per_target_pearson": {
+      "nuclei_count": 0.0,
+      "hematoxylin_density": 0.0,
+      "dab_density": 0.0,
+      "mean_nucleus_radius": 0.0,
+      "nuclei_area_fraction": 0.0,
+      "structure_contrast": 0.0
+    },
+    "note": "constant (per-target mean) predictor; Pearson is 0 by definition"
+  },
+  "best_model": "small_cnn"
+}
